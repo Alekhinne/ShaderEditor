@@ -46,6 +46,11 @@ final class ShaderSourcePreparer {
 			@Nullable String source,
 			int version,
 			int maxTextures) {
+		int headerLines = 0;
+		if (source != null && ShadertoyAdapter.matches(source)) {
+			source = ShadertoyAdapter.adapt(source);
+			headerLines = countLines(ShadertoyAdapter.HEADER);
+		}
 		float fTimeMax = parseFTime(source);
 		if (source == null) {
 			return new PreparedShaderSource(
@@ -59,7 +64,7 @@ final class ShaderSourcePreparer {
 		String gles3Version = getGLES3Version(source, version);
 		PreparedShaderInput preparedInput = new PreparedShaderInput(
 				source,
-				ShaderLineMapping.identity());
+				ShaderLineMapping.withLeadingInsertedLines(headerLines));
 		BackBufferParameters backBufferParameters = new BackBufferParameters();
 		ArrayList<DiscoveredSampler> samplers = new ArrayList<>();
 
