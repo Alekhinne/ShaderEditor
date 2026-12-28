@@ -32,6 +32,7 @@ android {
 	buildTypes {
 		debug {
 			applicationIdSuffix = ".debug"
+			versionNameSuffix = "-elsio.3"
 		}
 
 		release {
@@ -62,7 +63,6 @@ dependencies {
 	implementation(libs.androidx.camera.lifecycle)
 	compileOnly(libs.androidx.concurrent.futures)
 
-	debugImplementation(libs.leakcanary.android)
 
 	testImplementation(libs.junit)
 	androidTestImplementation(libs.androidx.test.runner)

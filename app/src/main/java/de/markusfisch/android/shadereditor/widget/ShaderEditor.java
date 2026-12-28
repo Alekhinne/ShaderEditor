@@ -149,7 +149,7 @@ public class ShaderEditor extends LineNumberEditText {
 
 	static String convertShaderToySource(String src,
 			CharSequence inserted) {
-		if (!ShaderToySource.needsConversion(src, inserted)) {
+		if (src != null) { // Elsio: colar sem reescrever o código
 			return null;
 		}
 		// Only include and translate uniforms that have an equivalent.
