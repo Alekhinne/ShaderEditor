@@ -32,6 +32,26 @@ compiled as GLSL ES 3.00, so they need a device with OpenGL ES 3.0.
 	src="fastlane/metadata/android/en-US/images/phoneScreenshots/screencap-keyboard.png"
 	alt="Screenshot with soft keyboard" width="160"/>
 
+## Tested with real Shadertoy shaders
+
+These are well-known Shadertoy shaders — some of them former Shader of
+the Week picks — that were tested one by one in this fork, pasted in
+exactly as published. What they have in common: none of them uses
+buffers, so all of them run as single-pass "Image" shaders.
+
+| [![Jump Metal](docs/images/tested-shaders/01-jump-metal-elsio.jpg)](https://www.shadertoy.com/view/lXjfDm) | [![Cave Diving](docs/images/tested-shaders/02-cave-diving-elsio.jpg)](https://www.shadertoy.com/view/XcVyWD) | [![Polyhedral Gears](docs/images/tested-shaders/03-polyhedral-gears-shane.jpg)](https://www.shadertoy.com/view/lt3cz7) |
+| :---: | :---: | :---: |
+| [Jump Metal](https://www.shadertoy.com/view/lXjfDm) by @elsio | [Cave Diving](https://www.shadertoy.com/view/XcVyWD) by @elsio | [Polyhedral Gears](https://www.shadertoy.com/view/lt3cz7) by @shane |
+
+| [![Building Toys](docs/images/tested-shaders/04-building-toys-elsio.jpg)](https://www.shadertoy.com/view/DstBR2) | [![Biomine](docs/images/tested-shaders/05-biomine-shane.jpg)](https://www.shadertoy.com/view/4lyGzR) | [![Mandelbrot Pattern Decoration](docs/images/tested-shaders/06-mandelbrot-pattern-decoration-shane.jpg)](https://www.shadertoy.com/view/ttscWn) |
+| :---: | :---: | :---: |
+| [Building Toys](https://www.shadertoy.com/view/DstBR2) by @elsio | [Biomine](https://www.shadertoy.com/view/4lyGzR) by @shane | [Mandelbrot Pattern Decoration](https://www.shadertoy.com/view/ttscWn) by @shane |
+
+The phone images above are illustrative mockups generated with Nano
+Banana from these shaders, not screenshots. The shaders themselves were
+each run and checked on a real phone; click any image to open the
+original on Shadertoy, copy its code and paste it into the app.
+
 ## What this fork changes
 
 Upstream Shader Editor already knew about Shadertoy code, but it handled
