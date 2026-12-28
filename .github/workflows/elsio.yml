@@ -11,7 +11,13 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - name: Marcar como versão do Elsio
+      - name: Usar a chave fixa (secret KEYSTORE_B64)
+        env:
+          KEY: ${{ secrets.KEYSTORE_B64 }}
+        run: |
+          test -n "$KEY" || { echo "Falta o secret KEYSTORE_B64"; exit 1; }
+          mkdir -p ~/.android && echo "$KEY" | base64 -d > ~/.android/debug.keystore
+      - name: Marcar como versÃ£o do Elsio
         run: |
           # instala ao lado do app original
           if [ -f app/build.gradle.kts ]; then
@@ -21,7 +27,7 @@ jobs:
           fi
           # troca o nome do app
           find app/src -name strings.xml | xargs sed -E -i 's|(<string name="app_name"[^>]*>)[^<]*<|\1Shader Elsio<|'
-          grep -rn 'name="app_name"' app/src || echo "nome do app não encontrado"
+          grep -rn 'name="app_name"' app/src || echo "nome do app nÃ£o encontrado"
       - run: bash gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
