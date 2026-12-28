@@ -1,0 +1,29 @@
+name: APK teste
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Marcar como versão do Elsio
+        run: |
+          # instala ao lado do app original
+          if [ -f app/build.gradle.kts ]; then
+            echo 'android { buildTypes { getByName("debug") { applicationIdSuffix = ".elsio" } } }' >> app/build.gradle.kts
+          else
+            echo 'android { buildTypes { debug { applicationIdSuffix ".elsio" } } }' >> app/build.gradle
+          fi
+          # troca o nome do app
+          find app/src -name strings.xml | xargs sed -E -i 's|(<string name="app_name"[^>]*>)[^<]*<|\1Shader Elsio<|'
+          grep -rn 'name="app_name"' app/src || echo "nome do app não encontrado"
+      - run: bash gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shader-elsio-apk
+          path: app/build/outputs/apk/**/*.apk
